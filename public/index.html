@@ -28,13 +28,28 @@
 
       <label class="field">
         <span>كلمة المرور</span>
-        <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required />
+        <div class="password-field">
+          <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required />
+          <button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+        </div>
       </label>
 
       <p class="form-error" id="login-error" role="alert"></p>
 
       <button class="btn btn-primary btn-block" type="submit">دخول</button>
     </form>
+
+    <div class="demo-accounts">
+      <strong>حسابات التجربة</strong>
+      <button type="button" data-username="admin" data-password="admin123">
+        <span>مدير</span>
+        <code>admin / admin123</code>
+      </button>
+      <button type="button" data-username="student1" data-password="123456">
+        <span>طالب</span>
+        <code>student1 / 123456</code>
+      </button>
+    </div>
 
     <p class="hint">لو مش عندك حساب، كلّم مسؤول المنصة عشان يعملك يوزر وباسورد.</p>
   </main>

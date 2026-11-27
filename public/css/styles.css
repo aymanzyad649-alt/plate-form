@@ -20,6 +20,22 @@
   --font: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
 }
 
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #172033;
+  --surface-soft: #202b3d;
+  --text: #e5e7eb;
+  --muted: #a7b0c0;
+  --line: #334155;
+  --primary-soft: #312e81;
+  --primary-dark: #c7d2fe;
+  --success-soft: #14532d;
+  --danger-soft: #7f1d1d;
+  --warning-soft: #78350f;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 *,
 *::before,
 *::after {
@@ -58,6 +74,49 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 100;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+:root[data-theme="dark"] body {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] dialog,
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .user-chip,
+:root[data-theme="dark"] .tab.active,
+:root[data-theme="dark"] .level-card,
+:root[data-theme="dark"] .demo-accounts button,
+:root[data-theme="dark"] .icon-btn {
+  background: var(--surface);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .auth-page {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(37, 99, 235, 0.18), transparent 45%),
+    #080c16;
 }
 
 /* ------------------------------- عناصر عامة ------------------------------- */
@@ -306,6 +365,67 @@ textarea {
   text-align: center;
   font-size: 12.5px;
   color: var(--muted);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-inline-end: 70px;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-accounts {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.demo-accounts > strong {
+  font-size: 13px;
+  text-align: center;
+}
+
+.demo-accounts button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+.demo-accounts button:hover {
+  border-color: var(--primary);
+}
+
+.demo-accounts code {
+  direction: ltr;
+  color: var(--primary-dark);
+  font-family: Consolas, monospace;
+  font-size: 12px;
 }
 
 /* ------------------------------- هيكل التطبيق ------------------------------ */

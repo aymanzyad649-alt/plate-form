@@ -101,12 +101,27 @@
 
       <label class="field">
         <span>كلمة المرور</span>
-        <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required />
+        <div class="password-field">
+          <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required />
+          <button class="password-toggle" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+        </div>
       </label>
 
       <p class="form-error" id="login-error" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit">دخول تجريبي</button>
     </form>
+
+    <div class="demo-accounts">
+      <strong>حسابات التجربة</strong>
+      <button type="button" data-username="admin" data-password="admin123">
+        <span>مدير</span>
+        <code>admin / admin123</code>
+      </button>
+      <button type="button" data-username="student1" data-password="123456">
+        <span>طالب</span>
+        <code>student1 / 123456</code>
+      </button>
+    </div>
 
     <p class="hint">يمكنك إدخال أي اسم وكلمة مرور لعرض شكل لوحة الطالب.</p>
   </main>
@@ -232,6 +247,27 @@
     const loginForm = document.querySelector('#demo-login');
     const dialog = document.querySelector('#lesson-dialog');
     const lessonButtons = [...document.querySelectorAll('.complete-btn')];
+    const demoPasswordInput = loginForm.elements.password;
+    const demoPasswordToggle = loginForm.querySelector('.password-toggle');
+
+    demoPasswordToggle.addEventListener('click', () => {
+      const visible = demoPasswordInput.type === 'text';
+      demoPasswordInput.type = visible ? 'password' : 'text';
+      demoPasswordToggle.textContent = visible ? 'إظهار' : 'إخفاء';
+      demoPasswordToggle.setAttribute('aria-label', visible ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور');
+      demoPasswordToggle.setAttribute('aria-pressed', String(!visible));
+    });
+
+    for (const account of loginView.querySelectorAll('[data-username]')) {
+      account.addEventListener('click', () => {
+        loginForm.elements.username.value = account.dataset.username;
+        demoPasswordInput.value = account.dataset.password;
+        demoPasswordInput.type = 'text';
+        demoPasswordToggle.textContent = 'إخفاء';
+        demoPasswordToggle.setAttribute('aria-label', 'إخفاء كلمة المرور');
+        demoPasswordToggle.setAttribute('aria-pressed', 'true');
+      });
+    }
 
     loginForm.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -278,6 +314,26 @@
     for (const button of document.querySelectorAll('[data-close]')) {
       button.addEventListener('click', () => dialog.close());
     }
+
+    const savedTheme = localStorage.getItem('sp-theme');
+    const initialTheme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = initialTheme;
+
+    const themeToggle = document.createElement('button');
+    themeToggle.type = 'button';
+    themeToggle.className = 'theme-toggle';
+    themeToggle.setAttribute('aria-pressed', String(initialTheme === 'dark'));
+    themeToggle.setAttribute('aria-label', initialTheme === 'dark' ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن');
+    themeToggle.textContent = initialTheme === 'dark' ? '☀️' : '🌙';
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      localStorage.setItem('sp-theme', dark ? 'dark' : 'light');
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.setAttribute('aria-label', dark ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن');
+      themeToggle.textContent = dark ? '☀️' : '🌙';
+    });
+    document.body.append(themeToggle);
   </script>
 </body>
 </html>

@@ -1,6 +1,29 @@
 const form = $('#login-form');
 const errorBox = $('#login-error');
 const submitButton = form.querySelector('button[type="submit"]');
+const passwordInput = form.elements.password;
+const passwordToggle = form.querySelector('.password-toggle');
+
+passwordToggle.addEventListener('click', () => {
+  const visible = passwordInput.type === 'text';
+  passwordInput.type = visible ? 'password' : 'text';
+  passwordToggle.textContent = visible ? 'إظهار' : 'إخفاء';
+  passwordToggle.setAttribute('aria-label', visible ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور');
+  passwordToggle.setAttribute('aria-pressed', String(!visible));
+  passwordInput.focus();
+});
+
+for (const account of form.parentElement.querySelectorAll('[data-username]')) {
+  account.addEventListener('click', () => {
+    form.elements.username.value = account.dataset.username;
+    passwordInput.value = account.dataset.password;
+    passwordInput.type = 'text';
+    passwordToggle.textContent = 'إخفاء';
+    passwordToggle.setAttribute('aria-label', 'إخفاء كلمة المرور');
+    passwordToggle.setAttribute('aria-pressed', 'true');
+    form.elements.username.focus();
+  });
+}
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

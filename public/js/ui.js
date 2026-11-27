@@ -1,6 +1,30 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+(function initTheme() {
+  const stored = localStorage.getItem('sp-theme');
+  const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'theme-toggle';
+  toggle.setAttribute('aria-label', theme === 'dark' ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن');
+  toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+
+  toggle.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('sp-theme', dark ? 'dark' : 'light');
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.setAttribute('aria-label', dark ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن');
+    toggle.textContent = dark ? '☀️' : '🌙';
+  });
+
+  document.body.append(toggle);
+})();
+
 /**
  * بيعمل عنصر DOM بأمان: النصوص بتتحط بـ textContent
  * عشان أي بيانات من المستخدمين متتحوّلش لـ HTML (حماية من XSS).
